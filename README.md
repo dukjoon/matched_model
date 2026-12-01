@@ -1,6 +1,43 @@
 # `matched_model`
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/downloads/)
+
 > **AI Model Right-Sizing ("적정기술") Platform & Agent Skill** — 다수의 AI 벤치마크 사이트를 통합·보정·영역별 재계산하여, 작업 단계(`plan => implement`)에 가장 적합하고 비용 효율적인 모델과 추론 강도(`Low → Med → High → Max`)를 매칭합니다.
+
+## English
+
+`matched_model` is an open-source Python CLI and agent skill for choosing a model and reasoning tier for a task. It combines public benchmark observations, recalibrates scores by task domain, and recommends cost-aware options against a quality floor. Its plan analyzer and installable skill support Claude Code, Codex CLI, and Antigravity. Recommendations are evidence-based guidance; results depend on benchmark coverage, mappings, and cost assumptions.
+
+### Install from source
+
+```bash
+git clone https://github.com/dukjoon/matched_model.git
+cd matched_model
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[scraping]"
+```
+
+### Use the CLI and Claude Code skill
+
+```bash
+# Use the bundled benchmark snapshot without network access
+matched-model update --offline
+
+# Recommend a cost-aware model for implementation work
+matched-model recommend --phase implement --complexity medium --harness claude-code
+
+# Map the steps in an implementation plan to model recommendations
+matched-model plan-check --file implementation_plan.md
+
+# Install the skill into the current workspace's .claude/skills directory
+matched-model install-skill --target claude --scope workspace
+```
+
+The optional `scraping` extra enables the HTTP collectors used for live benchmark refreshes. The project helps maintainers and agent users compare models across task types instead of defaulting every task to the most capable or most expensive option. See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
+
+**License:** MIT. See [LICENSE](LICENSE) for the complete terms.
 
 ---
 
